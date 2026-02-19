@@ -1,0 +1,38 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<SharedDataSet xmlns="http://schemas.microsoft.com/sqlserver/reporting/2010/01/shareddatasetdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
+  <DataSet Name="DataSet1">
+    <Query>
+      <DataSourceReference>SalesDB</DataSourceReference>
+      <DataSetParameters>
+        <DataSetParameter Name="@ProductCategory">
+          <ReadOnly>false</ReadOnly>
+          <Nullable>false</Nullable>
+          <OmitFromQuery>false</OmitFromQuery>
+          <rd:DbType>Object</rd:DbType>
+        </DataSetParameter>
+      </DataSetParameters>
+      <CommandText>SELECT pc.Name AS ProductCategory,
+    SUM(so.LineTotal) AS TotalSales
+FROM Sales.SalesOrderDetail so
+INNER JOIN Production.Product p 
+    ON so.ProductID = p.ProductID
+INNER JOIN Production.ProductSubcategory psc 
+    ON p.ProductSubcategoryID = psc.ProductSubcategoryID
+INNER JOIN Production.ProductCategory pc 
+    ON psc.ProductCategoryID = pc.ProductCategoryID
+WHERE pc.Name = @ProductCategory
+GROUP BY pc.Name
+ORDER BY TotalSales DESC;</CommandText>
+    </Query>
+    <Fields>
+      <Field Name="ProductCategory">
+        <DataField>ProductCategory</DataField>
+        <rd:TypeName>System.String</rd:TypeName>
+      </Field>
+      <Field Name="TotalSales">
+        <DataField>TotalSales</DataField>
+        <rd:TypeName>System.Decimal</rd:TypeName>
+      </Field>
+    </Fields>
+  </DataSet>
+</SharedDataSet>

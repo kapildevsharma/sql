@@ -1,0 +1,82 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="2/10/2026 12:33:20 AM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="IN-PG051YWM"
+  DTS:CreatorName="NAGARRO\kapilsharma05"
+  DTS:DTSID="{2E82429D-A355-4F95-95C4-BD4127427C9E}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1010.2"
+  DTS:LocaleID="16393"
+  DTS:ObjectName="Package1"
+  DTS:PackageType="5"
+  DTS:VersionBuild="5"
+  DTS:VersionGUID="{1451DA4C-EED5-4E11-8B7C-3EB6ADF7115C}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[OLEDB_Source]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{F02D58D3-4A30-43E2-BBCC-6ACD8F878684}"
+      DTS:ObjectName="OLEDB_Source">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=IN-PG051YWM\MSSQLSERVER2025;Initial Catalog=AdventureWorks2025;Provider=SQLOLEDB.1;Integrated Security=SSPI;Application Name=SSIS-Package1-{F02D58D3-4A30-43E2-BBCC-6ACD8F878684}IN-PG051YWM\MSSQLSERVER2025.AdventureWorks2025;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[OLEDB_Staging]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{3F7B80A5-FC60-4752-8265-A3571E9F8887}"
+      DTS:ObjectName="OLEDB_Staging">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=IN-PG051YWM\MSSQLSERVER2025;Initial Catalog=AdventureWorks2025;Provider=SQLOLEDB.1;Integrated Security=SSPI;Application Name=SSIS-Package1-{3F7B80A5-FC60-4752-8265-A3571E9F8887}IN-PG051YWM\MSSQLSERVER2025.AdventureWorks2025;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\DFT_Load_SalesOrderChanges"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{2DFA8CDC-8389-4B50-A4AA-8928C248C270}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DFT_Load_SalesOrderChanges"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="232,42.6666666666667"
+          Id="Package\DFT_Load_SalesOrderChanges"
+          TopLeft="320.624985666946,85.5263148504116" />
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

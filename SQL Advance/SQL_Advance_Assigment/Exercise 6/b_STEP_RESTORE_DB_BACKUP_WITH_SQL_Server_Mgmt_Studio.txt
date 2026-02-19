@@ -1,0 +1,29 @@
+-- b. Use SQL Server Management Studio to restore the database from a backup.
+
+	Step to restore the backUp database with help to below url : 
+	https://learn.microsoft.com/en-us/sql/samples/adventureworks-install-configure?view=sql-server-ver16&tabs=ssms
+		
+	Step 1: Open SSMS
+		Connect to your SQL Server instance.
+		Expand Databases in Object Explorer.
+
+	Step 2: Restore Database
+
+		Right-click Databases → Restore Database…
+		In the Source section:
+			Select Device
+			Click the ellipsis (…) button to browse
+			Add the backup file (.bak) from your backup location
+
+	Step 3: Select Backup Sets
+		Check the boxes for the backups you want to restore (Full backup is mandatory, optional: Differential or Transaction Log).
+		In Destination, ensure the database name is correct (can restore with the original name or new name).
+
+	Step 4: Options
+		Go to Options in the left panel.
+		Check Overwrite the existing database (WITH REPLACE) if restoring over an existing database.
+		Check Close existing connections if necessary.
+
+	Step 5: Execute Restore
+		Click OK to start the restore.
+		A message will confirm successful completion.

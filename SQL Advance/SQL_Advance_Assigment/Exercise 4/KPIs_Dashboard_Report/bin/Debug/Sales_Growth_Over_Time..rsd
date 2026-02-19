@@ -1,0 +1,22 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<SharedDataSet xmlns="http://schemas.microsoft.com/sqlserver/reporting/2010/01/shareddatasetdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
+  <DataSet Name="DataSet1">
+    <Query>
+      <DataSourceReference>KPI_DB</DataSourceReference>
+      <CommandText>SELECT DATEFROMPARTS(YEAR(OrderDate), MONTH(OrderDate), 1) AS SalesMonth,
+    SUM(TotalDue) AS MonthlySales FROM Sales.SalesOrderHeader
+GROUP BY DATEFROMPARTS(YEAR(OrderDate), MONTH(OrderDate), 1)
+ORDER BY SalesMonth;</CommandText>
+    </Query>
+    <Fields>
+      <Field Name="SalesMonth">
+        <DataField>SalesMonth</DataField>
+        <rd:TypeName>System.DateTime</rd:TypeName>
+      </Field>
+      <Field Name="MonthlySales">
+        <DataField>MonthlySales</DataField>
+        <rd:TypeName>System.Decimal</rd:TypeName>
+      </Field>
+    </Fields>
+  </DataSet>
+</SharedDataSet>

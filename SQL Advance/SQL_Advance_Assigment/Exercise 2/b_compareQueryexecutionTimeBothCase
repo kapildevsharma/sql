@@ -1,0 +1,48 @@
+
+Compare the query execution time before and after applying the indexes.
+
+Before applying the indexs in query, execute the query and get below message
+	
+	(31465 rows affected)
+    Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+    Table 'Workfile'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+    Table 'SalesOrderDetail'. Scan count 1, logical reads 1241, physical reads 3, page server reads 0, read-ahead reads 1237, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+    Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+    Table 'SalesOrderHeader'. Scan count 1, logical reads 686, physical reads 3, page server reads 0, read-ahead reads 682, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+    Table 'Customer'. Scan count 1, logical reads 123, physical reads 1, page server reads 0, read-ahead reads 121, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+
+    (1 row affected)
+
+    SQL Server Execution Times:
+    CPU time = 594 ms,  elapsed time = 823 ms.
+
+    SQL Server Execution Times:
+    CPU time = 0 ms,  elapsed time = 0 ms.
+
+    Completion time: 2026-02-05T12:14:21.7096636+05:30
+
+
+After applying the indexs in query, execute the query and get below message
+		
+	(31465 rows affected)
+    Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+    Table 'Workfile'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+    Table 'SalesOrderDetail'. Scan count 1, logical reads 467, physical reads 1, page server reads 0, read-ahead reads 417, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+    Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+    Table 'SalesOrderHeader'. Scan count 1, logical reads 686, physical reads 3, page server reads 0, read-ahead reads 682, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+    Table 'Customer'. Scan count 1, logical reads 123, physical reads 1, page server reads 0, read-ahead reads 121, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+
+    (1 row affected)
+
+    SQL Server Execution Times:
+    CPU time = 469 ms,  elapsed time = 848 ms.
+
+    SQL Server Execution Times:
+    CPU time = 0 ms,  elapsed time = 0 ms.
+
+    Completion time: 2026-02-05T12:18:12.7913609+05:30
+
+Execution Time Comparison
+Metric	        Before	    After	    Improvement
+CPU Time	    594 ms      469 ms	    Improved (~21% reduction)
+Elapsed Time	823 ms      848 ms	    Slightly higher
